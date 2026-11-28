@@ -1,0 +1,7 @@
+let raw = buffer samples[12]
+view left = raw[0:4]
+view right = raw[4:8]
+view check = raw[3:6]
+job clean transfer left keep right
+job index borrow check
+return clean as owned

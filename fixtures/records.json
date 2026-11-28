@@ -1,0 +1,99 @@
+{
+  "buffer": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "views": {
+    "left": [
+      0,
+      4
+    ],
+    "right": [
+      4,
+      8
+    ],
+    "check": [
+      3,
+      6
+    ]
+  },
+  "targets": {
+    "small": {
+      "copies": 0
+    },
+    "large": {
+      "copies": 1
+    }
+  },
+  "jobs": [
+    {
+      "job": "c1",
+      "workerGeneration": 3,
+      "view": "left",
+      "required": "transfer",
+      "keep": [
+        "right"
+      ]
+    },
+    {
+      "job": "c1",
+      "workerGeneration": 4,
+      "view": "left",
+      "required": "transfer",
+      "keep": [
+        "right"
+      ],
+      "priorState": "generation-3-interrupted"
+    }
+  ],
+  "receipts": [
+    {
+      "job": "c1",
+      "workerGeneration": 4,
+      "claimedSpan": [
+        0,
+        5
+      ],
+      "type": "result"
+    },
+    {
+      "job": "c1",
+      "workerGeneration": 3,
+      "claimedSpan": [
+        0,
+        4
+      ],
+      "type": "returned"
+    }
+  ],
+  "independent": {
+    "job": "x2",
+    "buffer": "aux",
+    "view": [
+      0,
+      2
+    ]
+  },
+  "newObservations": [
+    {
+      "buffer": "aux",
+      "source": [
+        20,
+        30,
+        40,
+        50
+      ],
+      "job": "x2"
+    }
+  ]
+}
