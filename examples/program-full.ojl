@@ -1,0 +1,36 @@
+# 合成观测作业语言完整示例：覆盖四种访问模式、有界子作业、收回与挂起。
+let raw = buffer samples[12]
+view left = raw[0:4]
+view right = raw[4:8]
+view check = raw[3:6]
+view tail = raw[8:12]
+
+# 零拷贝预算目标：任何需要克隆保留别名的作业都会在此目标下暴露冲突。
+target small copies 0
+target large copies 1
+
+# 只读借阅：不物化缓冲，主线程始终可读。
+job index borrow check
+return index as borrowed
+
+# 独占修改：large 允许 1 份拷贝，克隆后修改，共底别名仍可读。
+job polish modify left target large {
+  subjob polish-audit of polish copies 1 {
+    borrow right
+  }
+}
+return polish as owned
+
+# 移交底层缓冲：right 是共底别名，small 的 0 份预算无法保留 -> 冲突。
+job clean transfer left keep right target small
+return clean as owned
+
+# 独立缓冲上的作业，可与上面的波次并行。
+let aux = buffer aux[4]
+view auxPart = aux[0:2]
+job x2 borrow auxPart target large
+return x2 as borrowed
+
+# 只能挂起、等待新 Worker 的片段。
+job tailHold borrow tail
+suspend tailHold

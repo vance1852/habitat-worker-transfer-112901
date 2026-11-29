@@ -1,0 +1,17 @@
+{
+  "name": "observation-job-language",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "合成观测作业语言（OJL）与本地 Worker 线程执行项目",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test",
+    "compile": "node src/cli.mjs compile",
+    "run:jobs": "node src/cli.mjs run",
+    "replay": "node src/cli.mjs replay",
+    "inspect": "node src/cli.mjs inspect"
+  }
+}

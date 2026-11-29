@@ -1,0 +1,20 @@
+{
+  "buffer": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "views": {
+    "left": [0, 4],
+    "right": [4, 8],
+    "check": [3, 6],
+    "tail": [8, 12]
+  },
+  "targets": { "small": { "copies": 0 }, "large": { "copies": 1 } },
+  "jobs": [
+    { "job": "polish", "workerGeneration": 1, "view": "left", "required": "modify" },
+    { "job": "index", "workerGeneration": 1, "view": "check", "required": "borrow" },
+    { "job": "x2", "workerGeneration": 1, "view": "auxPart", "required": "borrow" }
+  ],
+  "receipts": [],
+  "independent": { "job": "x2", "buffer": "aux", "view": [0, 2] },
+  "newObservations": [
+    { "buffer": "aux", "source": [20, 30, 40, 50], "job": "x2" }
+  ]
+}
